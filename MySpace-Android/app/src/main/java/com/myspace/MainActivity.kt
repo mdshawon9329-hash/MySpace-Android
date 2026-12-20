@@ -1,6 +1,10 @@
 package com.myspace
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -20,6 +24,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
+            registerForActivityResult(ActivityResultContracts.RequestPermission()) {}.launch(Manifest.permission.POST_NOTIFICATIONS)
         setContent { MySpaceTheme { MySpaceApp() } }
     }
 }
@@ -60,10 +66,10 @@ fun MySpaceApp(vm: AppVm = viewModel()) {
         }
     }) { pad ->
         NavHost(nav, startDestination = "notes", modifier = Modifier.padding(pad)) {
-            composable("notes") { NotesScreen(vm) }
+            composable("notes") { NotesHome(vm) }
             composable("cash") { CashScreen(vm) }
-            composable("progress") { InfoScreen("Progress", "Daily, monthly and yearly progress will appear here once tasks are added in the next update.") }
-            composable("settings") { InfoScreen("Settings", "MySpace 0.1.0\nAppearance follows your phone's light/dark setting.") }
+            composable("progress") { ProgressScreen(vm) }
+            composable("settings") { SettingsScreen() }
         }
     }
 }
