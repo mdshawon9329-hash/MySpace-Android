@@ -6,6 +6,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: MySpace-Android
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -23,4 +26,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: MySpace-APK
-          path: app/build/outputs/apk/debug/*.apk
+          path: MySpace-Android/app/build/outputs/apk/debug/*.apk
