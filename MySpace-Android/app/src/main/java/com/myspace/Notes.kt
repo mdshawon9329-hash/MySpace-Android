@@ -97,7 +97,7 @@ fun NoteEditor(n: Note, exists: Boolean, onSave: (Note) -> Unit, onDelete: () ->
         focusedContainerColor = Color.Transparent, unfocusedContainerColor = Color.Transparent,
         focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent, cursorColor = ink
     )
-    Dialog({ finish() }, DialogProperties(usesPlatformDefaultWidth = false)) {
+    Dialog({ finish() }, DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize(), color = palette[c.coerceIn(0, palette.lastIndex)]) {
             Column(Modifier.fillMaxSize().imePadding()) {
                 Row(Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
